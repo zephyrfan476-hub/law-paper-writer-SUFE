@@ -4,34 +4,53 @@
   <img src="./assets/logo.svg" alt="law-paper-writer-SUFE" width="96" />
 </p>
 
-面向**中文法学学术论文**写作、改写、润色与去AI味审校的轻量级 Antigravity 插件（按需 Skill，**不注入全局规则**）。
+中文法学学术论文写作插件，按写作阶段按需触发，不写入全局规则。
 
-## 核心特性
-
-- **按需唤出、零全局污染**：仅包含 Skill `law-paper-writer-sufe`，无 `rules/AGENTS.md`，不占用非论文场景上下文。
-- **四大维度十四项硬性检查点**：
-  1. **立场与论证推进**：杜绝过度平衡稀释立场、模板连接词与演讲式工整句式、淡化学术争议与边界条件；
-  2. **表达质感与标点语感**：清除“仍/须/若/即”与高频生硬标点（`“”`、`：`、`（）`、`；`）、规范国号、消除空洞总结、“本文如何如何”表态及“只指方向不析界限”；
-  3. **问题意识与学术张力**：拒绝热词拼盘标题与“张三认为、李四指出”式综述，清除“填补空白”等空泛修饰；
-  4. **引注规范与法条细析**：严禁杜撰文献与二手转引错归、标明引文属性、纠偏段尾引注错位、坚持在正文呈现核心法条原文并作细致规范分析。
+所有阶段的起草、改稿与定稿均遵循 [skills/law-paper-writer-sufe/references/source-verbatim.md](./skills/law-paper-writer-sufe/references/source-verbatim.md) 中的四大维度十四项原则。
 
 ## 目录结构
 
 ```text
 law-paper-writer-SUFE/
-├── plugin.json
-├── README.md
-├── assets/logo.svg
-└── skills/law-paper-writer-sufe/
-    ├── SKILL.md
-    └── references/source-verbatim.md
+├── plugin.json                                     # 插件清单
+├── mcp_config.json                                 # 通过 uvx 托管 wuruiqi/cnki-mcp（检索、PDF下载、入库）
+├── scripts/check_paper.py                          # Python 标准库校验脚本（正文去AI味、摘要、双轨引注）
+├── tests/test_check_paper.py                       # 校验脚本单元测试
+└── skills/
+    ├── law-topic-outline/SKILL.md                  # 阶段一：选题诊断、拟题与大纲
+    ├── law-lit-research/SKILL.md                   # 阶段二：Zotero/CNKI 文献核验、PDF下载与综述
+    ├── law-paper-writer-sufe/                      # 阶段三：正文起草、教义学与案例分析、改稿与总控
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── source-verbatim.md                  # 最高原则逐字稿
+    │       └── methods-compact.md                  # 法教义学、类案、图尔敏论证与改稿五层次速查卡
+    └── law-citation-publish/                       # 阶段四：双轨引注、核心期刊摘要与投稿策略
+        ├── SKILL.md
+        └── references/
+            ├── citation-dual.md                    # 《法学引注手册》+ GB/T 7714-2015 速查卡
+            └── journals-compact.md                 # CLSCI/CSSCI 期刊定位速查表
 ```
 
-## 安装与调用
+## 安装与环境要求
 
-1. **全局按需使用（推荐）**：将本仓库克隆至 `~/.gemini/config/plugins/law-paper-writer-SUFE/`：
+1. **安装插件**：
    ```bash
    git clone https://github.com/zephyrfan476-hub/law-paper-writer-SUFE.git ~/.gemini/config/plugins/law-paper-writer-SUFE
    ```
-2. **单项目隔离使用**：仅将 `skills/law-paper-writer-sufe/` 复制到论文项目根目录的 `.agents/skills/` 下。
-3. **唤出示例**：写论文或改稿时直接说明“调用 `law-paper-writer-sufe` 技能，审校/起草这段法学论文……”。
+2. **依赖**：
+   - `python3`（3.10+）用于运行 `scripts/check_paper.py`；
+   - `uv` / `uvx` 用于启动 `mcp_config.json` 中配置的 `wuruiqi/cnki-mcp`（首次需准备 Playwright Chromium 或系统 Chrome，并在校园网/机构认证环境下调用 `cnki_open_login_page` 手动登录一次）；
+   - 如需本地文献库核验，请在用户侧 MCP 配置中启用 `zotero` MCP。
+
+## 校验脚本与测试
+
+```bash
+# 校验整篇论文（正文、摘要、双轨引注）
+python3 scripts/check_paper.py draft.md --scope all --cite-mode dual
+
+# 单独校验核心期刊摘要（支持 stdin）
+cat abstract.txt | python3 scripts/check_paper.py - --scope abstract --json
+
+# 运行单元测试
+python3 -m unittest discover -s tests -v
+```
