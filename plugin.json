@@ -1,15 +1,15 @@
 {
   "name": "law-paper-writer-sufe",
   "displayName": "law-paper-writer-SUFE",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "zephyrfan476-hub",
   "homepage": "https://github.com/zephyrfan476-hub/law-paper-writer-SUFE",
   "repository": "https://github.com/zephyrfan476-hub/law-paper-writer-SUFE",
   "logo": "assets/logo.svg",
-  "description": "面向中文法学学术论文的按需去AI味写作与规范审校技能（不注入全局规则），覆盖立场、表达质感、问题意识与文献法条引注四大维度十四项检查点。",
+  "description": "中文法学论文写作插件：按写作阶段提供选题大纲、Zotero/CNKI 文献核验与综述、正文起草改稿、双轨引注及摘要核查。",
   "suggestedPrompts": [
-    "调用 law-paper-writer-sufe 技能，按四大维度检查点逐段审校并改写下面这段法学论文草稿",
-    "调用 law-paper-writer-sufe 技能，帮我重构这段文献综述，梳理学术谱系、争论点与研究断裂点",
-    "调用 law-paper-writer-sufe 技能，检查这段规范分析的法条原文展开、引注位置与文献属性标注"
+    "诊断这个法学选题的问题意识并搭建含核心法条的大纲",
+    "联动 Zotero 与 CNKI 核验核心文献并起草学术谱系综述",
+    "按法教义学起草或改写这段规范分析并核查双轨引注与摘要"
   ]
 }

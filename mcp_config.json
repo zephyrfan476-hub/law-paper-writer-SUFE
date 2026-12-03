@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cnki": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp>=1.27.0,<2",
+        "--from",
+        "git+https://github.com/wuruiqi/cnki-mcp.git",
+        "cnki-mcp"
+      ]
+    }
+  }
+}
